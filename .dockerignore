@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!nginx/
+!site/
+**/.DS_Store

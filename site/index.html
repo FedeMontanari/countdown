@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sea of Sorrow Countdown</title>
+  <meta name="description" content="An unofficial fan-made countdown to Hollow Knight: Silksong — Sea of Sorrow, the free expansion launching December 11, 2026.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04121b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sea of Sorrow Countdown">
+  <meta property="og:description" content="The tide rises on December 11, 2026. An unofficial fan countdown to Silksong's free expansion.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css?v=2">
+  <script src="/js/main.js?v=2" defer></script>
+</head>
+<body>
+  <!-- Decorative backdrop: light shafts, drifting salt, waves. Hidden from assistive tech. -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="rays"></div>
+    <div class="salt salt--a"></div>
+    <div class="salt salt--b"></div>
+    <div class="salt salt--c"></div>
+    <svg class="waves" viewBox="0 0 2400 320" preserveAspectRatio="none">
+      <path class="wave wave--back" d="M0 140 Q150 90 300 140 T600 140 T900 140 T1200 140 T1500 140 T1800 140 T2100 140 T2400 140 V320 H0Z"/>
+      <path class="wave wave--mid" d="M0 190 Q100 150 200 190 T400 190 T600 190 T800 190 T1000 190 T1200 190 T1400 190 T1600 190 T1800 190 T2000 190 T2200 190 T2400 190 V320 H0Z"/>
+      <path class="wave wave--front" d="M0 240 Q150 205 300 240 T600 240 T900 240 T1200 240 T1500 240 T1800 240 T2100 240 T2400 240 V320 H0Z"/>
+    </svg>
+  </div>
+
+  <!-- A fishing line and hook dangling from the top of the page -->
+  <div class="line" aria-hidden="true">
+    <svg class="hook" viewBox="0 0 40 90">
+      <line x1="20" y1="0" x2="20" y2="38"/>
+      <circle cx="20" cy="42" r="4"/>
+      <path d="M20 46 V70 Q20 84 8 82 Q0 80 2 70 L6 66"/>
+      <path class="barb" d="M2 70 L-1 62"/>
+    </svg>
+  </div>
+
+  <main class="stage">
+    <header class="title">
+      <p class="eyebrow">Hollow Knight: Silksong</p>
+      <h1>Sea of Sorrow</h1>
+      <div class="thread" aria-hidden="true">
+        <span class="thread__line"></span>
+        <svg class="needle" viewBox="0 0 120 16">
+          <path d="M2 8 L96 4 Q112 8 96 12 Z"/>
+          <ellipse cx="100" cy="8" rx="5" ry="1.6"/>
+        </svg>
+        <span class="thread__line"></span>
+      </div>
+      <p class="tagline">A voyage across and beneath the salt-stricken seas</p>
+    </header>
+
+    <section class="frame" aria-labelledby="countdown-label">
+      <svg class="corner corner--tl" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56 V20 Q4 4 20 4 H56 M12 56 V24 Q12 12 24 12 H56 M22 22 Q30 14 38 22 Q30 30 22 22Z"/></svg>
+      <svg class="corner corner--tr" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56 V20 Q4 4 20 4 H56 M12 56 V24 Q12 12 24 12 H56 M22 22 Q30 14 38 22 Q30 30 22 22Z"/></svg>
+      <svg class="corner corner--bl" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56 V20 Q4 4 20 4 H56 M12 56 V24 Q12 12 24 12 H56 M22 22 Q30 14 38 22 Q30 30 22 22Z"/></svg>
+      <svg class="corner corner--br" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56 V20 Q4 4 20 4 H56 M12 56 V24 Q12 12 24 12 H56 M22 22 Q30 14 38 22 Q30 30 22 22Z"/></svg>
+
+      <h2 id="countdown-label" class="frame__label">The tide rises in</h2>
+
+      <!-- Single source of truth for the release moment (UTC). Keep sea-of-sorrow.ics and the calendar links in sync. -->
+      <div id="countdown" class="countdown" role="timer" data-target="2026-12-11T15:00:00Z">
+        <div class="unit"><span class="num" data-unit="days">--</span><span class="lbl">Days</span></div>
+        <span class="sep" aria-hidden="true">◆</span>
+        <div class="unit"><span class="num" data-unit="hours">--</span><span class="lbl">Hours</span></div>
+        <span class="sep" aria-hidden="true">◆</span>
+        <div class="unit"><span class="num" data-unit="minutes">--</span><span class="lbl">Minutes</span></div>
+        <span class="sep" aria-hidden="true">◆</span>
+        <div class="unit"><span class="num" data-unit="seconds">--</span><span class="lbl">Seconds</span></div>
+      </div>
+
+      <p id="arrived" class="arrived" hidden>The tide has come in. <strong>Sea of Sorrow is out now.</strong></p>
+
+      <p class="when">
+        <time id="release-time" datetime="2026-12-11T15:00:00Z">December 11, 2026 · 15:00 UTC</time>
+      </p>
+    </section>
+
+    <div class="actions">
+      <button id="share-btn" class="btn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+        <span>Share</span>
+      </button>
+      <button id="cal-btn" class="btn" type="button" popovertarget="cal-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <span>Add to calendar</span>
+      </button>
+    </div>
+
+    <button id="cal-more" class="more" type="button" popovertarget="cal-menu" hidden>Other calendar apps</button>
+
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+  </main>
+
+  <!-- Calendar menu (native popover, works without JavaScript) -->
+  <div id="cal-menu" class="menu" popover>
+    <p class="menu__title">Add the launch to your calendar</p>
+    <ul>
+      <li><a id="cal-google" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Hollow%20Knight%3A%20Silksong%20%E2%80%94%20Sea%20of%20Sorrow%20launch&amp;dates=20261211T150000Z%2F20261211T160000Z&amp;details=Free%20expansion%20for%20Hollow%20Knight%3A%20Silksong.%20Exact%20unlock%20time%20not%20yet%20announced%20by%20Team%20Cherry.&amp;location=Pharloom" target="_blank" rel="noopener noreferrer">Google Calendar</a></li>
+      <li><a href="/sea-of-sorrow.ics">Apple Calendar</a></li>
+      <li><a href="https://outlook.live.com/calendar/0/action/compose?subject=Hollow%20Knight%3A%20Silksong%20%E2%80%94%20Sea%20of%20Sorrow%20launch&amp;startdt=2026-12-11T15%3A00%3A00Z&amp;enddt=2026-12-11T16%3A00%3A00Z&amp;body=Free%20expansion%20for%20Hollow%20Knight%3A%20Silksong.&amp;path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent" target="_blank" rel="noopener noreferrer">Outlook.com</a></li>
+      <li><a href="https://outlook.office.com/calendar/0/action/compose?subject=Hollow%20Knight%3A%20Silksong%20%E2%80%94%20Sea%20of%20Sorrow%20launch&amp;startdt=2026-12-11T15%3A00%3A00Z&amp;enddt=2026-12-11T16%3A00%3A00Z&amp;body=Free%20expansion%20for%20Hollow%20Knight%3A%20Silksong.&amp;path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent" target="_blank" rel="noopener noreferrer">Outlook (Microsoft 365)</a></li>
+      <li><a href="/sea-of-sorrow.ics">Other (.ics file)</a></li>
+    </ul>
+    <button class="menu__close" type="button" popovertarget="cal-menu" popovertargetaction="hide">Close</button>
+  </div>
+
+  <!-- Share fallback menu, shown when the native share sheet isn't available -->
+  <div id="share-menu" class="menu" popover>
+    <p class="menu__title">Share the countdown</p>
+    <ul>
+      <li><button id="copy-btn" type="button">Copy link</button></li>
+      <li><a id="share-x" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer">X</a></li>
+      <li><a id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+      <li><a id="share-reddit" href="https://www.reddit.com/submit" target="_blank" rel="noopener noreferrer">Reddit</a></li>
+      <li><a id="share-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+    </ul>
+    <button class="menu__close" type="button" popovertarget="share-menu" popovertargetaction="hide">Close</button>
+  </div>
+
+  <footer class="footer">
+    <p>Unofficial fan-made countdown. Not affiliated with or endorsed by Team Cherry. <cite>Hollow Knight: Silksong</cite> is a trademark of Team Cherry.</p>
+    <p>Team Cherry has confirmed the date but not the unlock time. 15:00 UTC (7:00 AM PT) is an estimate based on Silksong's own launch.</p>
+  </footer>
+</body>
+</html>

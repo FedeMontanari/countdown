@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sea of Sorrow Fan Countdown//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sea-of-sorrow-launch-20261211@fan-countdown
+DTSTAMP:20261201T000000Z
+DTSTART:20261211T150000Z
+DTEND:20261211T160000Z
+SUMMARY:Hollow Knight: Silksong — Sea of Sorrow launch
+DESCRIPTION:Free expansion for Hollow Knight: Silksong. Team Cherry confirm
+ ed the date\; the unlock time is an estimate.
+LOCATION:Pharloom
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sea of Sorrow launches in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,47 @@
+# Portainer stack: web server + Cloudflare Tunnel.
+# Nothing is published on the host. Only cloudflared can reach the web container.
+# Set TUNNEL_TOKEN in Portainer's stack environment variables — never commit it.
+
+services:
+  web:
+    build: .
+    image: sea-of-sorrow-countdown:1.0.0
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m,mode=1777,noexec,nosuid,nodev
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    pids_limit: 50
+    cpus: 0.5
+    networks: [internal]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.2
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN:?set TUNNEL_TOKEN in Portainer}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 100
+    networks: [internal, egress]
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }
+
+networks:
+  internal:
+    internal: true   # no internet access, unreachable from the LAN
+  egress: {}         # cloudflared's outbound path to Cloudflare only
