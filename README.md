@@ -44,9 +44,14 @@ Two header choices make plain-HTTP local testing work without weakening producti
 
 ## Deploy (Portainer)
 
-1. Create a stack from this repo, using `docker-compose.yml`.
-2. Add the stack env var `TUNNEL_TOKEN`. Never commit it. To get it, go to the Cloudflare dashboard → **Networking → Tunnels**, then create or open the tunnel. Copy only the `eyJ...` value after `--token` in the Docker install command.
-3. In the tunnel's public hostname settings, map `countdown.<your-domain>` to `http://web:8080`. Keep the catch-all rule as `http_status:404`.
+1. Build the image on the Pi from the repo folder. The tag must match `image:` in `docker-compose.yml`:
+   ```bash
+   docker build -t sea-of-sorrow-countdown:1.0.0 .
+   ```
+   For a new release, bump the tag in both places. A new tag makes the stack pick up the new image, and you can go back to the previous one if needed.
+2. In Portainer, create a stack (the web editor is fine) with the contents of `docker-compose.yml`. It has no `build:` step and `pull_policy: never`, so it only uses your local image and never pulls a same-named one from Docker Hub.
+3. Add the stack env var `TUNNEL_TOKEN`. Never commit it. To get it, go to the Cloudflare dashboard → **Networking → Tunnels**, then create or open the tunnel. Copy only the `eyJ...` value after `--token` in the Docker install command.
+4. In the tunnel's public hostname settings, map `countdown.<your-domain>` to `http://web:8080`. Keep the catch-all rule as `http_status:404`.
 
 ## Cloudflare settings (important for the CSP)
 
