@@ -1,18 +1,24 @@
 # Static countdown served by unprivileged nginx (runs as uid 101 on port 8080).
 # Pinned to an exact stable tag; for full reproducibility pin the digest too:
 #   docker buildx imagetools inspect nginxinc/nginx-unprivileged:1.30.6-alpine3.24
+#
+# Works with both BuildKit and the legacy builder (Portainer's default), so no
+# `COPY --chmod`: permissions are set in the RUN step below instead.
 FROM nginxinc/nginx-unprivileged:1.30.6-alpine3.24
 
-# Replace the default site config; add the shared security-header snippet.
-COPY --chown=root:root --chmod=0644 nginx/default.conf /etc/nginx/conf.d/default.conf
-COPY --chown=root:root --chmod=0644 nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
-
-# Site files are owned by root and read-only to the nginx user.
-COPY --chown=root:root --chmod=0755 site/ /usr/share/nginx/html/
 USER root
-RUN chmod 0755 /etc/nginx/snippets \
- && find /usr/share/nginx/html -type f -exec chmod 0644 {} + \
+
+COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY site/ /usr/share/nginx/html/
+
+# Everything owned by root and read-only to the nginx user (uid 101):
+# directories 0755, files 0644. Then validate the config at build time.
+RUN chown -R root:root /etc/nginx/conf.d /etc/nginx/snippets /usr/share/nginx/html \
+ && find /etc/nginx/conf.d /etc/nginx/snippets /usr/share/nginx/html -type d -exec chmod 0755 {} + \
+ && find /etc/nginx/conf.d /etc/nginx/snippets /usr/share/nginx/html -type f -exec chmod 0644 {} + \
  && nginx -t
+
 USER 101
 
 EXPOSE 8080
